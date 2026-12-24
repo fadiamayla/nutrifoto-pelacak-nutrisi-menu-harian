@@ -1,0 +1,17 @@
+{
+  "name": "NutriFoto — Pelacak Nutrisi & Menu Harian",
+  "short_name": "NutriFoto",
+  "description": "Foto makananmu dan lacak kandungan nutrisi serta rencana menu harian secara instan.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F5F0",
+  "theme_color": "#0F5132",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F5132" />
+  <title>NutriFoto — Pelacak Nutrisi & Menu Harian Berbasis Foto</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">NutriFoto</div>
+          <div class="brand-tag">Pelacak Gizi Instan</div>
+        </div>
+      </div>
+
+      <button class="sidebar-scan-btn" data-open-scanner="auto" id="sidebarScanBtn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+          <circle cx="12" cy="13" r="3"/>
+        </svg>
+        Foto Makanan
+      </button>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard">
+          <span data-icon="home"></span>
+          Hari Ini
+        </button>
+        <button class="nav-item" data-view="planner">
+          <span data-icon="utensils"></span>
+          Menu Harian
+        </button>
+        <button class="nav-item" data-view="catalog">
+          <span data-icon="search"></span>
+          Cari Makanan
+        </button>
+        <button class="nav-item" data-view="stats">
+          <span data-icon="chart"></span>
+          Statistik
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span data-icon="settings"></span>
+          Target & AI
+        </button>
+      </nav>
+
+      <div class="sidebar-footer" id="sidebarStatusBox">
+        <div class="ai-status-pill">
+          <span class="status-dot" id="sidebarStatusDot"></span>
+          <span id="sidebarStatusText">Mode Lokal Aktif</span>
+        </div>
+        <div class="sidebar-footer-note" id="sidebarStatusNote">
+          Tambahkan Gemini API key di <strong>Target & AI</strong> untuk deteksi otomatis semua foto.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;">
+      <!-- Mobile Header -->
+      <header class="mobile-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </div>
+          <div class="brand-name">NutriFoto</div>
+        </div>
+        <div class="streak-chip" id="mobileStreakChip">🔥 0 hari</div>
+      </header>
+
+      <main class="main-content">
+        <!-- VIEW 1: DASHBOARD / HARI INI -->
+        <section class="view-panel active" id="view-dashboard"></section>
+
+        <!-- VIEW 2: MENU HARIAN (PLANNER) -->
+        <section class="view-panel" id="view-planner"></section>
+
+        <!-- VIEW 3: KATALOG & PENCARIAN MAKANAN -->
+        <section class="view-panel" id="view-catalog"></section>
+
+        <!-- VIEW 4: STATISTIK & RIWAYAT -->
+        <section class="view-panel" id="view-stats"></section>
+
+        <!-- VIEW 5: TARGET & PENGATURAN AI -->
+        <section class="view-panel" id="view-settings"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation with Center Camera FAB -->
+  <nav class="mobile-nav" aria-label="Navigasi seluler">
+    <button class="mnav-btn active" data-view="dashboard">
+      <span data-icon="home"></span>
+      <span>Hari Ini</span>
+    </button>
+    <button class="mnav-btn" data-view="planner">
+      <span data-icon="utensils"></span>
+      <span>Menu</span>
+    </button>
+    <button class="mnav-btn" data-open-scanner="auto" aria-label="Foto Makanan">
+      <div class="mnav-fab">
+        <span data-icon="camera"></span>
+      </div>
+      <span>Foto</span>
+    </button>
+    <button class="mnav-btn" data-view="catalog">
+      <span data-icon="search"></span>
+      <span>Cari</span>
+    </button>
+    <button class="mnav-btn" data-view="stats">
+      <span data-icon="chart"></span>
+      <span>Grafik</span>
+    </button>
+  </nav>
+
+  <!-- Hidden global file input for instant photo upload -->
+  <input type="file" id="photoFileInput" accept="image/*" capture="environment" class="sr-only" />
+
+  <!-- FULLSCREEN CAMERA SCANNER -->
+  <div class="scanner-modal" id="scannerModal" role="dialog" aria-modal="true" aria-label="Pemindai Foto Makanan">
+    <div class="scanner-topbar">
+      <div class="scanner-mode-chip">
+        <span class="status-dot" id="scannerDot"></span>
+        <span id="scannerModeText">Siap Memindai</span>
+      </div>
+      <button class="scanner-close-btn" id="scannerCloseBtn" aria-label="Tutup kamera">
+        <span data-icon="x"></span>
+      </button>
+    </div>
+
+    <div class="scanner-stage">
+      <div class="scanner-viewfinder" id="scannerViewfinder">
+        <video id="cameraVideo" autoplay playsinline muted style="display:none;"></video>
+        <img id="capturedPreviewImg" class="preview-img" alt="Pratinjau foto makanan" style="display:none;" />
+        <div class="scanner-placeholder" id="cameraPlaceholder">
+          <div class="scanner-placeholder-icon" data-icon="camera"></div>
+          <div style="font-weight:800;font-size:16px;">Arahkan ke Makanan Anda</div>
+          <div style="font-size:13px;opacity:0.78;max-width:260px;" id="cameraStatusMessage">
+            Menyalakan kamera atau unggah foto makanan dari galeri untuk analisis nutrisi instan.
+          </div>
+          <button class="btn btn-primary btn-sm" id="retryCameraBtn" style="margin-top:6px;display:none;">
+            Aktifkan Kamera
+          </button>
+        </div>
+        <div class="reticle" aria-hidden="true">
+          <span class="tl"></span>
+          <span class="tr"></span>
+          <span class="bl"></span>
+          <span class="br"></span>
+        </div>
+        <div class="scan-overlay" id="scanOverlay">
+          <div class="scan-beam"></div>
+          <div class="scan-status-pill" id="scanOverlayText">Menganalisis kandungan nutrisi...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scanner-bottom">
+      <div class="scanner-samples">
+        <div class="scanner-samples-label">Atau uji instan dengan foto contoh</div>
+        <div class="scanner-samples-row" id="scannerSamplesRow"></div>
+      </div>
+
+      <div class="scanner-controls">
+        <button class="scanner-side-btn" id="scannerUploadBtn">
+          <div class="scanner-side-circle" data-icon="upload"></div>
+          <span>Galeri</span>
+        </button>
+
+        <button class="shutter-btn" id="shutterBtn" aria-label="Ambil foto & lacak nutrisi">
+          <div class="shutter-inner" data-icon="camera"></div>
+        </button>
+
+        <button class="scanner-side-btn" id="flipCameraBtn">
+          <div class="scanner-side-circle" data-icon="flip"></div>
+          <span>Balik</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERIC MODAL (Scan Result, Add/Edit Portion, Recipe Detail, Custom Food) -->
+  <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet" id="appModalSheet"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js?v=2"></script>
+</body>
+</html>
